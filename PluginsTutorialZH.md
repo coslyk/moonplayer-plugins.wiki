@@ -134,3 +134,55 @@ def search(key, page):
 * page: 页码（int）
 
 用法与explore函数类似，不再详细介绍。
+***
+```
+def load_item(url):
+```
+用户双击“影视资源”中的电视剧/电影时，会调用这个函数，来生成详情页。
+* url: 电视剧/电影的URL（UTF-8 string）
+
+***
+```
+    result = make_a_result_dict_like_this = {
+        'name': name, #string
+        'rating': rating, #float
+        'image': url_of_preview_image, #string
+        'length': length, #string
+        'summary': summary, #string
+        'directors': directors, #list
+        'script_writers': script_writers, #list
+        'players': players, #list
+        'types': types, #list
+        'nations': nations, #list
+        'languages': languages, #list
+        'dates': dates, #list
+        'alt_names', alt_names, #list
+        'source': [
+            name_of_1st_video,
+            url_of_1st_video,
+            name_of_2nd_video,
+            url_of_2nd_video
+        ]
+    }
+```
+生成详情页的内容。
+* 'name': 电视剧/电影的名称（UTF-8 string）
+* 'rating': 评分（float）
+* 'image': 预览图的URL（UTF-8 string）
+* 'source': 播放地址，是一个list，第1个元素是第一个视频的名称，第2个元素是其地址，第3个元素是第二个视频的名称，第4个元素是其地址……以此类推。
+
+其他东西都是显示在详情页上的属性，不再详细介绍。若缺少某个key，详情页上相应的属性会显示“未知”。
+
+### 完成和调试
+插件编写完成后，放到
+* ~/.moonplayer/plugins (linux)
+* MoonPlayer.app/Content/Resources/plugins (macOS)
+* plugins (Windows)
+
+下，运行MoonPlayer，即可查看效果啦！在终端下运行MoonPlayer，即可看到插件的python调试信息。
+
+### 发布插件
+确认插件没有问题后，即可发布插件啦！你可以：
+* 在自己的网站上发布
+* 新建一个pull request给本项目
+* 发邮件给cos.lyk@qq.com
