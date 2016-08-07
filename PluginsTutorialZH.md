@@ -5,7 +5,7 @@ MoonPlayer支持插件扩展，你可以用Python语言编写插件，轻松打�
 
 **（Python伪代码）**
 
-`
+```
 # -*- coding: utf-8 -*-
 
 import moonplayer
@@ -55,6 +55,5 @@ def load_item(url):
             url_of_2nd_video
         ]
     }
-    moonplayer.show_detail(result)
-    
-`
+    moonplayer.show_detail(result)``
+```
