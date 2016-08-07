@@ -179,7 +179,7 @@ def load_item(url):
 * MoonPlayer.app/Content/Resources/plugins (macOS)
 * plugins (Windows)
 
-下，运行MoonPlayer，即可查看效果啦！在终端下运行MoonPlayer，即可看到插件的python调试信息。
+下，保存为res_xx.py，运行MoonPlayer，即可查看效果啦！在终端下运行MoonPlayer，即可看到插件的python调试信息。
 
 ### 发布插件
 确认插件没有问题后，即可发布插件啦！你可以：
