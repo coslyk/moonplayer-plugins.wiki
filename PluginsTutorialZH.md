@@ -20,8 +20,8 @@ def explore(tag, country, page):
     url = do_something_with(tag, country, page)
     moonplayer.download_page(url, explore_cb, param)
     
-def explore_cb(page, data):
-    parse_the_downloaded_page(page)
+def explore_cb(content, data):
+    parse_the_downloaded_content(content)
     result = make_a_result_list_like_this = [
         {'name': name1, 'url': url1, 'pic_url': pic_url1},
         {'name': name2, 'url': url2, 'pic_url': pic_url2}
@@ -90,3 +90,47 @@ def explore(tag, country, page):
 * tag: 被选中的标签（UTF-8 string）
 * country: 被选中的国家/地区（UTF-8 string）
 * page: 页码（int）
+
+***
+```
+    moonplayer.download_page(url, explore_cb, param)
+```
+调用MoonPlayer的网络函数，下载需要用到的文件。注意：**不要使用urllib等python自带库，以免引起程序阻塞，也不要在插件中创建线程。**
+* url: 需要下载的文件的地址（UTF-8 string）
+* explore_cb: 回调函数，函数名不一定是explore_cb，可自定义（下面会讲）
+* param: 传递给回调函数的参数
+
+***
+```
+def explore_cb(content, data):
+```
+moonplayer.download_page的回调函数。
+* content: 下载得到的内容（UTF-8 string）
+* data: download_page的第三个参数，也就是之前的param
+
+***
+```
+    result = make_a_result_list_like_this = [
+        {'name': name1, 'url': url1, 'pic_url': pic_url1},
+        {'name': name2, 'url': url2, 'pic_url': pic_url2}
+    ]
+```
+创建一个包含解析结果的列表
+* 'name': 电影/电视剧的名称（UTF-8 string）
+* 'url': 电影/电视剧的URL（UTF-8 string）
+* 'pic_url': 预览图的URL（UTF-8 string）
+
+***
+```
+    moonplayer.res_show(result)
+```
+显示结果。
+***
+```
+def search(key, page):
+```
+当用户在“影视资源”页的搜索框搜索内容时，会调用这个函数。
+* key: 关键字（UTF-8 string）
+* page: 页码（int）
+
+用法与explore函数类似，不再详细介绍。
