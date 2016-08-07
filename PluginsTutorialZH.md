@@ -55,5 +55,38 @@ def load_item(url):
             url_of_2nd_video
         ]
     }
-    moonplayer.show_detail(result)``
+    moonplayer.show_detail(result)
 ```
+### 下面我们解析这段代码
+```
+# -*- coding: utf-8 -*-
+```
+使用UTF-8编码。注意，MoonPlayer传给插件的字符串参数全部是UTF-8编码的。
+***
+```
+import moonplayer
+```
+导入MoonPlayer的API函数。
+***
+```
+res_name = '电视剧 - 搜狐'
+```
+插件的名称，会显示在MoonPlayer的影视资源页面里。
+***
+```
+tags = ['全部', '偶像', '家庭', '历史', '年代', '言情', '武侠', '古装', '都市', '农村']
+```
+视频资源的类型，会显示在MoonPlayer的影视资源页面里。
+***
+```
+countries = ['全部', '内地', '香港', '台湾', '美国', '日本', '韩国', '英国', '泰国', '其它']
+```
+视频资源的来源国家/地区。
+***
+```
+def explore(tag, country, page):
+```
+当用户点击影视资源里的按钮时，会调用这个函数。
+* tag: 被选中的标签（UTF-8 string）
+* country: 被选中的国家/地区（UTF-8 string）
+* page: 页码（int）
