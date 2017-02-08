@@ -176,8 +176,7 @@ def load_item(url):
 ### 完成和调试
 插件编写完成后，放到
 * ~/.moonplayer/plugins (linux)
-* MoonPlayer.app/Content/Resources/plugins (macOS)
-* plugins (Windows)
+* ~/Library/Application Support/MoonPlayer/plugins (macOS)
 
 下，保存为res_xx.py，运行MoonPlayer，即可查看效果啦！在终端下运行MoonPlayer，即可看到插件的python调试信息。
 
