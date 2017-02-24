@@ -5,7 +5,8 @@ Some websites require referer in http request. This function tells MoonPlayer to
 * referer: Url of the fake referer. (UTF-8 string)
 
 ### moonplayer.force_unseekable(host):
-Some website does not allow "Range" in http request, or it will return HTTP-403 error (e.g. tv.sohu.com). To solve this problem, we force ffmpeg/libav to set the stream unseekable. Note that the video is not totally unseekable, it can still seek within cache.
+Some website does not allow "Range" in http request, or it will return HTTP-403 error (e.g. tv.sohu.com). To solve this problem, we force ffmpeg/libav to set the stream with specific hosts in url unseekable. Note that the video is not totally unseekable, it can still seek within cache.
+* host: The host of the video, e.g. "k.youku.com".
 
 # Network:
 ### moonplayer.download_page(url, callback_func, param[, referer]):
