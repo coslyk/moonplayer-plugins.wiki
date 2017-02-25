@@ -6,9 +6,20 @@ Some websites require referer in http request. This function tells MoonPlayer to
 * host: The host of the video, e.g. "k.youku.com". (UTF-8 string)
 * referer: Url of the fake referer. (UTF-8 string)
 
+Example:
+```
+moonplayer.bind_referer('k.youku.com', 'http://static.youku.com')
+```
+
 ### moonplayer.force_unseekable(host):
 Some website does not allow "Range" in http request, or it will return HTTP-403 error (e.g. tv.sohu.com). To solve this problem, we force ffmpeg/libav to set the stream unseekable. Note that the video is not totally unseekable, it's still possible to seek within cache.
 * host: The host of the video, e.g. "k.youku.com". (UTF-8 string)
+
+Example:
+```
+# Enable MoonPlayer to play videos from tv.sohu.com
+moonplayer.force_unseekable('data.vod.itc.cn')
+```
 
 # Network:
 In plug-in, you should use these functions to get/post network data. **Never use libraries provided by python, e.g. urllib, or it will cause freezing, and never create threads in plug-ins.**
@@ -18,6 +29,18 @@ Download data from url.
 * callback_func: Callback function.
 * param: Parameter to be passed to the callback function.
 * referer: Referer in http request. (UTF-8 string)
+
+Example:
+```
+# Note that "Cornhub videos" is just a sample and does not exist
+def search(key, page):
+    url = 'http://api.cornhub-videos.com/search?key=%s&page=%i' % (key, page)
+    moonplayer.download_page(url, search_cb, None)
+
+def search_cb(content, param):
+    result = parse(content)
+    moonplayer.res_show(result)
+```
 
 ### moonplayer.post_content(url, post_data, callback_func, param[, referer]):
 Post data to url and get response data.
@@ -36,9 +59,20 @@ These functions show dialog window on screen.
 Show a warning dialog.
 * text: Text to be shown.
 
+Example:
+```
+moonplayer.warn('Naive! I am angry!')
+```
+
 ### moonplayer.question(text):
 Show a question dialog. Returns boolean value.
 * text: Text to be shown.
+
+Example:
+```
+if moonplayer.question('Are you OK?'):
+    do_something()
+```
 
 # Show results
 ### moonplayer.res_show(result):
