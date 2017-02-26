@@ -53,6 +53,18 @@ Post data to url and get response data.
 ### moonplayer.final_url
 A UTF-8 string, indicates the url after redirection when using the two functions above.
 
+Example:
+```
+url = 'http://www.google.com'
+moonplayer.download_page(url, redirection_example_func, url)
+
+def redirection_example_func(content, origin_url):
+    if moonplayer.final_url != origin_url:
+        print 'Url is redirected'
+    else
+        print 'Url is not redirected'
+```
+
 # Dialog:
 These functions show dialog window on screen.
 ### moonplayer.warn(text):
