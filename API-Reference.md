@@ -61,7 +61,7 @@ moonplayer.download_page(url, redirection_example_func, url)
 def redirection_example_func(content, origin_url):
     if moonplayer.final_url != origin_url:
         print 'Url is redirected'
-    else
+    else:
         print 'Url is not redirected'
 ```
 
