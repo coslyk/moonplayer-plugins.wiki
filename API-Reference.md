@@ -4,7 +4,7 @@ This page lists the API that you can use in plug-ins.
 Standard functions like `console.log()`, `JSON.parse()` can be used in plugins.
 
 # Network
-In plugins, we suggest you to use these functions to get/post network data. These functions are easy to use, and they also apply MoonPlayer's network settings like proxy.
+In plugins, it's recommended to use these functions to get/post network data. These functions are easy to use, and they also apply MoonPlayer's network settings like proxy.
 
 ### moonplayer.get_content(url, callback_func)
 Download data from url.
@@ -12,7 +12,7 @@ Download data from url.
 * callback_func: Callback function.
 
 Example:
-```
+```js
 function search(key, page) {
     var url = "http://api.example.com/search?key=" + key + "&page=" + page;
     moonplayer.get_content(url, function(content){
@@ -35,7 +35,7 @@ Show a warning dialog.
 * text: Text to be shown.
 
 Example:
-```
+```js
 moonplayer.warning('Naive! I am angry!');
 ```
 
@@ -44,7 +44,7 @@ Show a question dialog. Returns boolean value.
 * text: Text to be shown.
 
 Example:
-```
+```js
 if (moonplayer.question('Are you OK?')) {
     do_something();
 }
@@ -56,7 +56,7 @@ Show the search result in MoonPlayer.
 * result: list of objects in `{title: "item 1", url: "url 1" }` form.
 
 Example:
-```
+```js
 var result = [
         { title: "item 1", url: "https://www.example.com/video1.mp4" },
         { title: "item 2", url: "https://www.example.com/video2.mp4" }
